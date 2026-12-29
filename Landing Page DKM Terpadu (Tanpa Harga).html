@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DKM Terpadu — Sistem Administrasi &amp; Keuangan Masjid | Dzikru Digital</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            navy: {
+              DEFAULT: '#0F2942',
+              light: '#1B3E60',
+              dark: '#0A1C2E'
+            },
+            skyaccent: {
+              DEFAULT: '#0EA5E9',
+              hover: '#0284C7',
+              soft: '#F0F9FF'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #0F2942;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Animasi Accordion Q&A */
+    .faq-body {
+      display: none;
+    }
+    .faq-item.active .faq-body {
+      display: block;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    /* Tab Panel */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased selection:bg-skyaccent/20 selection:text-navy">
+
+  <!-- 1. NAVBAR (Sticky + Hamburger Mobile) -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Kiri: Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-navy text-skyaccent flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-extrabold text-sm sm:text-base text-navy tracking-tight">Dzikru Digital</span>
+          <span class="block text-[11px] font-bold text-skyaccent uppercase tracking-wider">DKM Terpadu</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#masalah" class="hover:text-navy transition-colors">Masalah</a>
+        <a href="#solusi" class="hover:text-navy transition-colors">Solusi</a>
+        <a href="#fitur" class="hover:text-navy transition-colors">Fitur</a>
+        <a href="#perbandingan" class="hover:text-navy transition-colors">Perbandingan</a>
+        <a href="#paket" class="hover:text-navy transition-colors">Paket</a>
+        <a href="#faq" class="hover:text-navy transition-colors">Q&amp;A</a>
+      </nav>
+
+      <!-- Desktop Buttons -->
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <a href="https://dkm-terpadu.ai.studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-navy text-navy text-xs font-bold transition-colors shadow-sm">
+          <svg class="w-3.5 h-3.5 text-skyaccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          Coba Demo
+        </a>
+        <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20pengurus%20DKM%20ingin%20konsultasi%20mengenai%20DKM%20Terpadu." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-skyaccent hover:bg-skyaccent-hover text-white text-xs font-bold transition-colors shadow-sm">
+          Konsultasi WA
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-navy">
+        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1 shadow-xl">
+      <a href="#masalah" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Masalah</a>
+      <a href="#solusi" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Solusi</a>
+      <a href="#fitur" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Fitur</a>
+      <a href="#perbandingan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Perbandingan</a>
+      <a href="#paket" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Paket</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft">Q&amp;A</a>
+      <div class="pt-3 grid grid-cols-2 gap-2.5">
+        <a href="https://dkm-terpadu.ai.studio" target="_blank" rel="noopener noreferrer" class="py-2.5 text-center rounded-xl bg-white border border-navy text-navy text-xs font-bold">
+          Coba Demo
+        </a>
+        <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20pengurus%20DKM%20ingin%20konsultasi%20mengenai%20DKM%20Terpadu." target="_blank" rel="noopener noreferrer" class="py-2.5 text-center rounded-xl bg-skyaccent text-white text-xs font-bold">
+          Konsultasi WA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden py-16 sm:py-24">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skyaccent-soft blur-3xl opacity-80"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-slate-200/50 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-skyaccent/30 text-navy text-xs font-bold shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-skyaccent animate-pulse"></span>
+          Solusi Digital Khusus Pengurus Masjid &amp; DKM
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-navy tracking-tight leading-[1.14]">
+          Kelola Kas, ZISWAF &amp; Jadwal Masjid Lebih Rapi, Transparan, dan Tenang.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          Membantu bendahara dan sekretaris DKM mencatat pemasukan, memisahkan pos dana, serta menyusun laporan Jumat dan pengumuman jamaah langsung dari HP—tanpa istilah teknis rumit.
+        </p>
+
+        <!-- 2 CTA Buttons -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://dkm-terpadu.ai.studio" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm sm:text-base font-bold shadow-md shadow-skyaccent/20 transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Coba Live Demo Gratis
+          </a>
+          <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20pengurus%20DKM%20ingin%20konsultasi%20mengenai%20DKM%20Terpadu." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-navy border-2 border-navy/20 hover:border-navy text-sm sm:text-base font-bold transition-all">
+            <svg class="w-5 h-5 text-skyaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            Konsultasi via WhatsApp
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs font-medium text-slate-500">
+          Bisa langsung dicoba dengan data contoh (dummy) &bull; Tanpa perlu install
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. LATAR BELAKANG MASALAH -->
+    <section id="masalah" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Latar Belakang Masalah</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Kendala Nyata yang Sering Dihadapi Pengurus DKM
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-cream rounded-2xl p-7 border border-slate-200 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-navy">Rekap Buku / Excel Rawan Selisih</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pencatatan manual di buku kas atau file Excel yang terpisah memperbesar risiko salah hitung, kehilangan nota, atau perbedaan saldo saat tutup buku bulanan.
+            </p>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-7 border border-slate-200 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-navy">Pos Dana Sering Tercampur</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Dana operasional, santunan anak yatim, ZISWAF, dan renovasi yang menumpuk dalam satu catatan menyulitkan pengawasan agar tepat guna sesuai amanah.
+            </p>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-7 border border-slate-200 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-navy">Laporan Jumat Memakan Waktu</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Bendahara harus mengetik ulang dan merapikan angka setiap pekan menjelang shalat Jumat atau saat rapat evaluasi pengurus dan jamaah.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOLUSI YANG DITAWARKAN -->
+    <section id="solusi" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Solusi DKM Terpadu</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            3 Pilar Kemudahan untuk Pengurus Masjid
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-skyaccent flex items-center justify-center font-extrabold text-lg">01</div>
+            <h3 class="text-xl font-extrabold text-navy">Transparansi Keuangan Internal</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Setiap infaq, zakat, dan pengeluaran langsung terhitung otomatis di pos dananya masing-masing. Saldo internal tetap aman dan tidak dibuka sembarangan ke publik.
+            </p>
+          </div>
+
+          <div class="bg-skyaccent-soft rounded-3xl p-7 border border-skyaccent/30 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-skyaccent text-white flex items-center justify-center font-extrabold text-lg">02</div>
+            <h3 class="text-xl font-extrabold text-navy">Kemudahan Akses HP (PWA)</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Cukup buka lewat browser HP dan tambahkan ke layar utama. Ringan, cepat, hemat memori, dan bisa digunakan tanpa harus unduh dari Play Store.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-extrabold text-lg">03</div>
+            <h3 class="text-xl font-extrabold text-navy">Efisiensi Administrasi Sekretariat</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Jadwal khatib/imam, agenda kajian, inventaris aset, hingga arsip surat-menyurat tersimpan terpusat dan mudah dibagikan kembali ke grup WhatsApp jamaah.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RINCIAN FITUR INTERAKTIF (3 TAB) -->
+    <section id="fitur" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Rincian Fitur</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Fitur Lengkap dalam Satu Aplikasi
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">Klik tab di bawah ini untuk melihat fitur di setiap bagian.</p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+          <button type="button" id="btn-tab-kas" onclick="switchTab('kas')" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-navy text-white shadow-sm">
+            Keuangan &amp; Kas (Internal)
+          </button>
+          <button type="button" id="btn-tab-profil" onclick="switchTab('profil')" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy">
+            Website Profil &amp; ZISWAF
+          </button>
+          <button type="button" id="btn-tab-sekretariat" onclick="switchTab('sekretariat')" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy">
+            Sekretariat &amp; Jadwal
+          </button>
+        </div>
+
+        <!-- Tab 1: Keuangan & Kas -->
+        <div id="panel-kas" class="tab-panel active grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">1</span>
+            <h3 class="font-bold text-navy text-base">4 Pos Dana Terpisah</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dana Operasional, ZISWAF, Anak Yatim/Sosial, dan Renovasi tercatat rapi tanpa saling tercampur.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">2</span>
+            <h3 class="font-bold text-navy text-base">Input Infaq Cepat dari HP</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Catat infaq Jumat, kotak amal, donasi, maupun pengeluaran harian dalam hitungan detik.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">3</span>
+            <h3 class="font-bold text-navy text-base">Laporan PDF Jumat Otomatis</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Tersedia tampilan laporan siap cetak/PDF untuk ditempel di mading masjid setiap pekan.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">4</span>
+            <h3 class="font-bold text-navy text-base">Privasi Saldo Internal</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Saldo dan mutasi kas terlindungi login pengurus, tidak ditampilkan secara terbuka ke publik.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Website Profil & ZISWAF -->
+        <div id="panel-profil" class="tab-panel grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">1</span>
+            <h3 class="font-bold text-navy text-base">Profil Resmi Masjid</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Menampilkan sejarah singkat, susunan pengurus DKM, fasilitas, dan galeri kegiatan jamaah.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">2</span>
+            <h3 class="font-bold text-navy text-base">Jadwal Shalat &amp; Kajian</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Informasi waktu shalat harian dan kalender kajian rutin yang mudah dilihat dari HP jamaah.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">3</span>
+            <h3 class="font-bold text-navy text-base">Info Rekening / QRIS Infaq</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Kanal infaq resmi dengan tombol salin nomor rekening dan informasi QRIS yang jelas.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">4</span>
+            <h3 class="font-bold text-navy text-base">Formulir Donasi ZISWAF</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Konfirmasi zakat, infaq, sedekah, atau wakaf langsung terhubung ke WhatsApp pengurus.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sekretariat & Jadwal -->
+        <div id="panel-sekretariat" class="tab-panel grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">1</span>
+            <h3 class="font-bold text-navy text-base">Jadwal Khatib, Imam &amp; Muadzin</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Susun dan pantau petugas shalat Jumat maupun kajian agar tidak terjadi jadwal bentrok.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">2</span>
+            <h3 class="font-bold text-navy text-base">Inventaris Aset Masjid</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Pendataan sound system, AC, karpet, dan perlengkapan beserta jumlah dan kondisinya.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">3</span>
+            <h3 class="font-bold text-navy text-base">Arsip Surat &amp; Notulen</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Simpan catatan rapat DKM serta arsip surat masuk/keluar agar mudah dicari saat dibutuhkan.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-skyaccent-soft text-skyaccent font-extrabold text-xs items-center justify-center">4</span>
+            <h3 class="font-bold text-navy text-base">Salin Pengumuman ke Grup WA</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Sekali klik untuk menyalin teks pengumuman jadwal Jumat/kajian yang rapi ke grup jamaah.</p>
+          </div>
+        </div>
+
+        <!-- Banner Demo di Bawah Tab -->
+        <div class="mt-10 bg-skyaccent-soft border border-skyaccent/30 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <h3 class="font-extrabold text-navy text-base sm:text-lg">Penasaran melihat tampilannya secara langsung?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Uji seluruh tombol dan fitur dengan data contoh (dummy) di HP atau laptop Anda.</p>
+          </div>
+          <a href="https://dkm-terpadu.ai.studio" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-sm transition-colors shrink-0">
+            Buka Live Demo DKM Terpadu
+            <svg class="w-4 h-4 text-skyaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERBANDINGAN MANUAL VS APLIKASI -->
+    <section id="perbandingan" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Perbandingan Nyata</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Cara Manual vs DKM Terpadu
+          </h2>
+        </div>
+
+        <!-- Tabel Perbandingan Responsif -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-navy text-white text-xs sm:text-sm">
+                  <th class="py-4 px-5 font-bold w-[28%]">Aspek Operasional</th>
+                  <th class="py-4 px-5 font-bold w-[36%]">Cara Manual (Buku / Excel)</th>
+                  <th class="py-4 px-5 font-bold w-[36%] bg-navy-light text-sky-300">Dengan DKM Terpadu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/80 text-xs sm:text-sm">
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Pencatatan Infaq</td>
+                  <td class="py-4 px-5 text-slate-600">Ditulis di buku catatan, lalu disalin ulang ke Excel/chat WA.</td>
+                  <td class="py-4 px-5 text-navy font-semibold bg-skyaccent-soft/60">Langsung input dari HP, saldo otomatis ter-update.</td>
+                </tr>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-bold text-navy">Pemisahan Pos Dana</td>
+                  <td class="py-4 px-5 text-slate-600">Harus membuat banyak lembar/sheet terpisah dan rawan tertukar.</td>
+                  <td class="py-4 px-5 text-navy font-semibold bg-skyaccent-soft/60">4+ pos dana terpisah otomatis dalam satu layar.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Pembuatan Laporan Jumat</td>
+                  <td class="py-4 px-5 text-slate-600">Ketik dan jumlahkan ulang manual tiap Kamis malam / Jumat pagi.</td>
+                  <td class="py-4 px-5 text-navy font-semibold bg-skyaccent-soft/60">Sekali klik cetak / ekspor PDF rapi siap tempel.</td>
+                </tr>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-bold text-navy">Pencarian Bukti / Riwayat</td>
+                  <td class="py-4 px-5 text-slate-600">Harus membuka tumpukan halaman buku atau menggulir chat lama.</td>
+                  <td class="py-4 px-5 text-navy font-semibold bg-skyaccent-soft/60">Filter cepat berdasarkan tanggal, jenis, atau kata kunci.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Pengumuman Jadwal</td>
+                  <td class="py-4 px-5 text-slate-600">Ketik manual dari awal setiap ada jadwal khatib atau kajian baru.</td>
+                  <td class="py-4 px-5 text-navy font-semibold bg-skyaccent-soft/60">Tombol "Salin Pengumuman WA" langsung siap kirim.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kartu Struk Waktu Bulanan -->
+        <div class="mt-8 bg-navy text-white rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold mb-1">Struk Waktu Bulanan Bendahara</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Hemat Waktu &amp; Tenaga Setiap Pekan</h3>
+            <p class="text-sm text-slate-300">Pengurus bisa lebih fokus memakmurkan masjid daripada lembur merekap angka.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 w-full md:w-auto shrink-0">
+            <div class="bg-white/10 rounded-2xl p-4 text-center border border-white/10">
+              <p class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Manual</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-rose-300 mt-1">~8+ Jam</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">per bulan</p>
+            </div>
+            <div class="bg-skyaccent rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-[11px] uppercase tracking-wider text-white/90 font-semibold">DKM Terpadu</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Hitungan Menit</p>
+              <p class="text-[11px] text-white/90 mt-0.5">otomatis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PERBANDINGAN PAKET LAYANAN (TANPA HARGA) -->
+    <section id="paket" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Pilihan Paket</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Sesuaikan dengan Skala &amp; Kebutuhan Masjid
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">Pilih paket yang paling pas untuk saat ini, lalu tanyakan estimasi biayanya via WhatsApp.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Paket 1 -->
+          <div class="bg-cream rounded-2xl p-7 border border-slate-200 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket 1</span>
+            <h3 class="text-xl font-extrabold text-navy mt-1">Profil Masjid &amp; Info Kajian</h3>
+            <p class="text-xs text-slate-500 mt-1">Cocok untuk musholla atau masjid perumahan kecil.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Website profil DKM &amp; galeri kegiatan</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Jadwal shalat otomatis &amp; agenda kajian</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Info rekening / QRIS infaq (tanpa saldo publik)</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Tombol integrasi WhatsApp pengurus</li>
+            </ul>
+            <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20ingin%20tanya%20estimasi%20biaya%20*Paket%201%3A%20Profil%20Masjid%20%26%20Info%20Kajian*." target="_blank" rel="noopener noreferrer" class="mt-8 w-full py-3.5 rounded-xl bg-white hover:bg-navy text-navy hover:text-white border-2 border-navy text-sm font-bold text-center transition-colors">
+              Tanya Estimasi Paket
+            </a>
+          </div>
+
+          <!-- Paket 2 -->
+          <div class="bg-white rounded-2xl p-7 border-2 border-skyaccent shadow-xl flex flex-col relative lg:-mt-2 lg:mb-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-skyaccent text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
+              Paling Direkomendasikan
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Paket 2</span>
+            <h3 class="text-xl font-extrabold text-navy mt-1">Aplikasi Kas &amp; Transparansi PWA</h3>
+            <p class="text-xs text-slate-500 mt-1">Cocok untuk DKM yang fokus merapikan pencatatan kas.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Bisa dipasang di HP pengurus (PWA tanpa Play Store)</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Input infaq Jumat, kotak amal &amp; pengeluaran</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Saldo &amp; arus kas internal real-time</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Cetak / ekspor laporan PDF untuk mading Jumat</li>
+            </ul>
+            <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20ingin%20tanya%20estimasi%20biaya%20*Paket%202%3A%20Aplikasi%20Kas%20%26%20Transparansi%20PWA*." target="_blank" rel="noopener noreferrer" class="mt-8 w-full py-3.5 rounded-xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm font-bold text-center shadow-md shadow-skyaccent/20 transition-colors">
+              Tanya Estimasi Paket
+            </a>
+          </div>
+
+          <!-- Paket 3 -->
+          <div class="bg-cream rounded-2xl p-7 border border-slate-200 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket 3</span>
+            <h3 class="text-xl font-extrabold text-navy mt-1">Sistem Lengkap Masjid &amp; ZISWAF</h3>
+            <p class="text-xs text-slate-500 mt-1">Cocok untuk masjid besar atau masjid di bawah yayasan.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Gabungan seluruh fitur Paket 1 &amp; Paket 2</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Pemisahan 4+ pos dana (Operasional, Yatim, ZISWAF, Renovasi)</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Jadwal khatib/imam &amp; salin pengumuman WA</li>
+              <li class="flex items-start gap-2.5"><span class="text-skyaccent font-bold">✓</span> Inventaris aset &amp; pencatatan donatur ZISWAF</li>
+            </ul>
+            <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20ingin%20tanya%20estimasi%20biaya%20*Paket%203%3A%20Sistem%20Lengkap%20Masjid%20%26%20ZISWAF*." target="_blank" rel="noopener noreferrer" class="mt-8 w-full py-3.5 rounded-xl bg-white hover:bg-navy text-navy hover:text-white border-2 border-navy text-sm font-bold text-center transition-colors">
+              Tanya Estimasi Paket
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. JAMINAN KEPEMILIKAN ASET & ALUR IMPLEMENTASI -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Blok Navy Blue -->
+        <div class="bg-navy text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+          <div class="max-w-2xl mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold mb-2">Amanah &amp; Jangka Panjang</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Jaminan Kepemilikan Aset 100% Milik Masjid</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-2">
+              <h3 class="font-bold text-base text-sky-300">Domain &amp; Email Resmi</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Domain dan email didaftarkan langsung atas nama masjid/DKM, bukan akun pribadi pengembang.</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-2">
+              <h3 class="font-bold text-base text-sky-300">Hosting &amp; Database Terpisah</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Setiap masjid memiliki akun hosting dan database sendiri sehingga data aman dan mudah diserahterimakan.</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-2">
+              <h3 class="font-bold text-base text-sky-300">Hemat Biaya Cloud</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Memanfaatkan kuota gratis cloud selama pemakaian dalam batas normal, ringan untuk operasional masjid.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Langkah Alur Kerja -->
+        <div>
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Alur Implementasi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">4 Langkah Mudah Memulai</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm mb-3">1</span>
+              <h3 class="font-bold text-navy text-base">Diskusi</h3>
+              <p class="text-xs text-slate-600 mt-1">Obrolan singkat mengenai kebutuhan pencatatan &amp; profil masjid.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm mb-3">2</span>
+              <h3 class="font-bold text-navy text-base">Uji Demo</h3>
+              <p class="text-xs text-slate-600 mt-1">Pengurus mencoba langsung demo aplikasi di HP masing-masing.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm mb-3">3</span>
+              <h3 class="font-bold text-navy text-base">Penyesuaian &amp; Setup</h3>
+              <p class="text-xs text-slate-600 mt-1">Pemasangan nama, logo, pos dana, serta akun resmi masjid.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm mb-3">4</span>
+              <h3 class="font-bold text-navy text-base">Pelatihan &amp; Serah Terima</h3>
+              <p class="text-xs text-slate-600 mt-1">Panduan singkat untuk bendahara/sekretaris hingga siap jalan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Q&A INTERAKTIF (ACCORDION) -->
+    <section id="faq" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Q&amp;A</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item active bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/50 transition-colors">
+              <span>Apakah saldo masjid tampil ke publik?</span>
+              <svg class="faq-icon w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+              Tidak. Saldo kas, mutasi, dan laporan internal hanya dapat diakses oleh pengurus DKM yang memiliki akun login. Website publik hanya menampilkan profil masjid, jadwal shalat, kajian, dan informasi penyaluran ZISWAF.
+            </div>
+          </div>
+
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/50 transition-colors">
+              <span>Apakah perlu beli server mahal?</span>
+              <svg class="faq-icon w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+              Tidak perlu. Arsitektur sistem dirancang hemat menggunakan kuota gratis layanan cloud modern selama pemakaian dalam batas normal masjid standar, sehingga sangat ringan untuk kas operasional.
+            </div>
+          </div>
+
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/50 transition-colors">
+              <span>Apakah pengurus gaptek bisa pakai?</span>
+              <svg class="faq-icon w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+              Sangat bisa. Tombol dan tampilannya dirancang sederhana seperti aplikasi perbankan di HP. Saat serah terima juga disertai panduan dan pelatihan singkat agar pengurus langsung terbiasa.
+            </div>
+          </div>
+
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/50 transition-colors">
+              <span>Bagaimana jika ingin ganti fitur?</span>
+              <svg class="faq-icon w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+              Sangat fleksibel. Nama pos dana, kategori, jadwal, dan kebutuhan fitur tambahan dapat disesuaikan agar benar-benar cocok dengan kebiasaan administrasi masjid Anda.
+            </div>
+          </div>
+
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/50 transition-colors">
+              <span>Bagaimana cara mulai mencoba?</span>
+              <svg class="faq-icon w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+              Cukup klik tombol "Coba Live Demo Gratis" di halaman ini untuk langsung mencoba dengan data contoh, atau hubungi kami lewat WhatsApp untuk sesi diskusi singkat tanpa kewajiban memesan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA PENUTUP -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto bg-navy text-white rounded-3xl p-8 sm:p-14 text-center shadow-2xl space-y-5">
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Siap Membuat Administrasi Masjid Lebih Rapi &amp; Tenang?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+          Coba dulu demonya secara gratis atau hubungi kami untuk berdiskusi mengenai paket yang paling pas bagi DKM Anda.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://dkm-terpadu.ai.studio" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 text-navy text-sm sm:text-base font-bold shadow-lg transition-all">
+            <svg class="w-5 h-5 text-skyaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Coba Live Demo
+          </a>
+          <a href="https://wa.me/6285693945592?text=Assalamu'alaikum%20Dzikru%20Digital%2C%20saya%20pengurus%20DKM%20ingin%20berdiskusi%20lebih%20lanjut%20mengenai%20DKM%20Terpadu." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm sm:text-base font-bold shadow-lg transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            Hubungi Dzikru Digital
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-dark text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">Dzikru Al Quddus — Pasar Minggu, Jakarta Selatan</p>
+        <p class="text-slate-400 mt-0.5">&copy; 2026 Dzikru Digital · Solusi DKM</p>
+      </div>
+      <a href="https://wa.me/6285693945592" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-skyaccent text-white font-semibold transition-colors">
+        WA: 085693945592
+      </a>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT MURNI (BERSIH & BEBAS ERROR) -->
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+      var isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    function closeMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+      menu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    function switchTab(tabName) {
+      var tabs = ['kas', 'profil', 'sekretariat'];
+      for (var i = 0; i < tabs.length; i++) {
+        var name = tabs[i];
+        var panel = document.getElementById('panel-' + name);
+        var btn = document.getElementById('btn-tab-' + name);
+        if (name === tabName) {
+          panel.classList.add('active');
+          btn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-navy text-white shadow-sm';
+        } else {
+          panel.classList.remove('active');
+          btn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy';
+        }
+      }
+    }
+
+    function toggleFaq(buttonEl) {
+      var item = buttonEl.parentElement;
+      if (item.classList.contains('active')) {
+        item.classList.remove('active');
+      } else {
+        item.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
